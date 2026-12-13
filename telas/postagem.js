@@ -1,11 +1,11 @@
 // Figma: Postagem e comentários ("Frame 7") · 872:8023 · barra de envio 874:8907
-// Os comentários abrem num Painel inferior sobre a postagem (como no Figma).
+// Tela de referência (painel de apresentação). Na simulação, o ícone de comentários das postagens
+// da Erika abre o mesmo painel por cima da tela atual (telas/_comentarios.js).
 import { comunidade as t } from '../dados/conteudo.js';
-import { cabecalho, postagem, comentario, icone, esc } from '../componentes/index.js';
+import { cabecalho, postagem } from '../componentes/index.js';
 import { status, corpo } from './_base.js';
 import { dadosPostagem } from './_postagens.js';
-
-const bloco = (c) => `<div class="comentario-bloco">${comentario(c, t.autora)}${c.resposta ? comentario({ ...c.resposta, resposta: true, autora: true, pessoa: { midia: 'erika' } }, t.autora) : ''}</div>`;
+import { blocoComentario, barraEnvioComentario, ligarComentarios } from './_comentarios.js';
 
 export default {
   id: 'postagem', nome: 'Postagem e comentários', fluxo: 7, figma: '872:8023',
@@ -15,19 +15,9 @@ export default {
       <div class="sobreposicao" data-voltar></div>
       <section class="painel-inferior comentarios">
         <div class="painel-inferior__topo"></div>
-        <div class="painel-inferior__conteudo comentarios__lista" data-lista>${t.comentarios.map(bloco).join('')}</div>
-        <div class="comentarios__envio barra-envio"><label class="barra-envio__campo"><input class="barra-envio__valor" type="text" placeholder="${esc(t.comentarPh)}" data-texto></label><button type="button" class="barra-envio__botao barra-envio__botao--enviar" data-enviar aria-label="Enviar">${icone('enviar')}</button></div>
+        <div class="painel-inferior__conteudo"><div class="comentarios__lista" data-lista>${t.comentarios.map(blocoComentario).join('')}</div></div>
+        <div class="painel-inferior__rodape">${barraEnvioComentario()}</div>
       </section>
     </div>`,
-  ligar: (el, ctx) => {
-    const inp = el.querySelector('[data-texto]'), lista = el.querySelector('[data-lista]');
-    const enviar = () => {
-      const v = inp.value.trim(); if (!v) return;
-      lista.insertAdjacentHTML('beforeend', bloco({ iniciais: 'MC', nome: 'Mariana Costa', quando: 'Agora', texto: v, semResponder: true }));
-      inp.value = ''; ctx.som('enviar'); lista.scrollTo({ top: lista.scrollHeight, behavior: 'smooth' });
-    };
-    el.querySelector('[data-enviar]').addEventListener('click', enviar);
-    inp.addEventListener('keydown', (e) => e.key === 'Enter' && enviar());
-    lista.addEventListener('click', (e) => { const r = e.target.closest('[data-responder]'); if (r) { inp.value = '@' + r.dataset.responder.split(' ')[0] + ' '; inp.focus(); } });
-  },
+  ligar: (el, ctx) => ligarComentarios(el.querySelector('.comentarios'), ctx, el.querySelector('.comentarios .painel-inferior__conteudo')),
 };

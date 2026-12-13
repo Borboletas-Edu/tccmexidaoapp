@@ -7,7 +7,7 @@ import { esc, cls } from './util.js';
 
 // Na simulação, só as postagens da Erika abrem os comentários (as demais mostram um aviso)
 const daErika = (p) => p.autorId === 'erika' || p.autorPessoa?.id === 'erika' || p.nome === 'Erika Dias';
-export function postagem(p, { verPerfil = p.autorId ? `data-ir="perfil-pessoa" data-params='{"p":"${p.autorId}"}'` : 'data-ir="perfil-pessoa"', abrirComentarios = daErika(p) ? 'data-ir="postagem"' : 'data-toast="Na simulação, os comentários estão disponíveis apenas nas postagens da Erika"', fotoBaixa = false } = {}) {
+export function postagem(p, { verPerfil = p.autorId ? `data-ir="perfil-pessoa" data-params='{"p":"${p.autorId}"}'` : 'data-ir="perfil-pessoa"', abrirComentarios = daErika(p) ? 'data-comentarios' : 'data-toast="Na simulação, os comentários estão disponíveis apenas nas postagens da Erika"', fotoBaixa = false } = {}) {
   return `<article class="postagem">
     <div class="postagem__autoria">${avatar(p.autorPessoa || { iniciais: p.iniciais })}<div class="postagem__dados"><b class="postagem__nome">${esc(p.nome)}</b><span class="postagem__meta">${esc(p.meta)}</span></div>${linkAcao('Ver perfil', { attrs: verPerfil })}</div>
     <div class="${cls('postagem__foto', fotoBaixa && 'postagem__foto--baixa')}">${img('receita.' + p.midia)}</div>

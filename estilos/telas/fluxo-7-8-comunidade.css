@@ -14,9 +14,10 @@
 /* Postagem + comentários (painel inferior fixo sobre a postagem) */
 .postagem__fundo { padding-top: 14px; }
 .camada--comentarios { z-index: 6; }
-.comentarios { top: 246px; max-height: none; background: var(--cor-background); border-radius: 24px 24px 0 0; }
-.comentarios__lista { display: flex; flex-direction: column; gap: 16px; padding: 0 18px 16px 17px; }
-.comentarios__envio { flex: none; }
+.painel-inferior.comentarios { top: 246px; max-height: none; background: var(--cor-background); border-radius: 24px 24px 0 0; }
+.comentarios .painel-inferior__conteudo { padding: 0 18px 16px 17px; }
+.comentarios .painel-inferior__rodape { padding: 0; }
+.comentarios__lista { display: flex; flex-direction: column; gap: 16px; }
 
 /* Perfil (cartão, abas, galeria e atividade) */
 .perfil { padding-top: 14px; }

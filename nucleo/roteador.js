@@ -10,6 +10,7 @@
 //   data-chip                           alterna o chip (grupo com data-unico = seleção única)
 //   data-opcao-grupo                    grupo de Opções com seletor (seleção única)
 //   data-interruptor · data-item-marcar · data-curtir · data-seguir · data-mostrar-senha
+//   data-comentarios                    abre o painel de comentários (sobe de baixo, sem trocar de tela)
 // Ao mudar um chip/opção/interruptor, a tela recebe o evento "mudou".
 import telas from '../telas/index.js';
 import { abas } from '../dados/fluxos.js';
@@ -17,6 +18,7 @@ import { sessao } from './sessao.js';
 import { som } from './sons.js';
 import { toast, confete } from './efeitos.js';
 import { painelInferior } from './painel-inferior.js';
+import { abrirComentarios } from '../telas/_comentarios.js';
 import { ligarArrastarParaRolar } from './gestos.js';
 import { escala } from './escala.js';
 import { alternarChip } from '../componentes/chip.js';
@@ -148,7 +150,7 @@ function contexto(el, params) {
 }
 
 /* ---------- Delegação única de cliques ---------- */
-const ALVOS = '[data-voltar],[data-ir],[data-aba],[data-toast],[data-chip],[data-opcao-grupo] .opcao,[data-interruptor],[data-item-marcar],[data-curtir],[data-seguir],[data-mostrar-senha]';
+const ALVOS = '[data-voltar],[data-ir],[data-aba],[data-toast],[data-chip],[data-opcao-grupo] .opcao,[data-interruptor],[data-item-marcar],[data-curtir],[data-seguir],[data-mostrar-senha],[data-comentarios]';
 const mudou = (alvo) => alvo.dispatchEvent(new CustomEvent('mudou', { bubbles: true }));
 
 function delegar(el, ctx) {
@@ -165,6 +167,7 @@ function delegar(el, ctx) {
     }
     if (d.aba) return ctx.aba(d.aba);
     if (d.toast) return ctx.toast(d.toast);
+    if ('comentarios' in d) return abrirComentarios(ctx);
     if ('chip' in d) {
       const unico = alvo.closest('[data-unico]');
       if (unico) unico.querySelectorAll('.chip').forEach((c) => c !== alvo && alternarChip(c, false));
