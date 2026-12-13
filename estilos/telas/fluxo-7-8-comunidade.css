@@ -45,7 +45,7 @@
 .perfil .conquistas { margin-top: 16px; }
 .perfil__semana { margin-top: 16px; }
 .lista-atividades { margin-top: 16px; padding: 0; overflow: hidden; }
-.atividade-linha { height: 57px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-bottom: 1px solid var(--cor-border); }
+.atividade-linha { min-height: 57px; display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--cor-border); }
 .atividade-linha:last-child { border-bottom: 0; }
 .atividade-linha__foto { width: 36px; height: 36px; border-radius: 10px; overflow: hidden; flex: none; }
 .atividade-linha__foto img { width: 100%; height: 100%; object-fit: cover; }
