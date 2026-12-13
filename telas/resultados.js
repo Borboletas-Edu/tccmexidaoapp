@@ -8,10 +8,10 @@ const normalizar = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toL
 // Busca por texto: nome, ingredientes, categorias, tipos, preparo e sabor
 const buscarTexto = (q) => {
   const v = normalizar(q);
-  return receitas.filter((r) => [r.nome, ...r.ingredientes, ...r.categorias, ...r.tipos, ...r.preparo, ...r.sabor].some((x) => normalizar(x).includes(v)))
+  return receitas.filter((r) => [r.nome, ...r.ingredientes, ...r.categorias, ...r.tipos, ...(r.filtroOculto?.tipos || []), ...r.preparo, ...r.sabor].some((x) => normalizar(x).includes(v)))
     .filter((r, i, l) => l.findIndex((o) => o.nome === r.nome) === i);
 };
-const filtrar = (sel) => receitas.filter((r) => Object.entries(sel).every(([k, l]) => !l.length || l.some((v) => (Array.isArray(r[k]) ? r[k] : [r[k]]).includes(v))));
+const filtrar = (sel) => receitas.filter((r) => Object.entries(sel).every(([k, l]) => !l.length || l.some((v) => [...(Array.isArray(r[k]) ? r[k] : [r[k]]), ...(r.filtroOculto?.[k] || [])].includes(v))));
 
 export default {
   id: 'resultados', fundo: 'c', nome: 'Resultados filtrados', fluxo: 3, figma: '872:5299',
