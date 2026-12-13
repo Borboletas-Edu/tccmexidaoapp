@@ -20,7 +20,7 @@ const atividadeHtml = (numeros = a.numeros, atividades = a.atividades) => `
   <p class="txt-rotulo-p cor-apagada perfil__semana">${esc(a.semana)}</p>
   <div class="cartao lista-atividades">${atividades.map(([t, q, xp, ic, foto]) => `<div class="atividade-linha">
     ${ic === 'foto' ? `<span class="atividade-linha__foto">${img('receita.' + (foto || 'sopa'))}</span>` : `<span class="atividade-linha__icone">${icone(ic)}</span>`}
-    <div class="flex1"><b class="txt-rotulo-p">${esc(t)}</b><p class="txt-pequeno">${esc(q)}</p></div><b class="txt-rotulo-p cor-verde">${esc(xp)}</b></div>`).join('')}</div>`;
+    <div class="flex1 atividade-linha__texto"><b class="txt-rotulo-p">${esc(t)}</b><p class="txt-pequeno">${esc(q)}</p></div><b class="txt-rotulo-p cor-verde">${esc(xp)}</b></div>`).join('')}</div>`;
 
 // Liga as abas: Publicações (galeria) / Atividade
 export function ligarAbasPerfil(el, ctx, attrsGaleria, figmas, lista, numeros, atividades) {
