@@ -2,7 +2,7 @@
    Script comum (não é módulo) carregado no <head>, antes de tudo: marca <html class="so-pc">
    e o app nem chega a iniciar. Para desligar o bloqueio, mude BLOQUEAR para false. */
 (function () {
-  var BLOQUEAR = true;
+  var BLOQUEAR = false; // true = bloqueia celular/tablet | false = libera
   if (!BLOQUEAR) return;
   var ua = navigator.userAgent || '';
   var celularOuTablet = /Android|iPhone|iPad|iPod|Mobile|Windows Phone|webOS|BlackBerry|Opera Mini|IEMobile|Silk|Kindle/i.test(ua);
